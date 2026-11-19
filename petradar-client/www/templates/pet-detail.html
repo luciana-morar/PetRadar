@@ -12,7 +12,7 @@
       </div>
 
       <div class="item item-image" ng-if="pet.photo">
-        <img ng-src="{{ pet.photo }}">
+        <img class="detail-photo" ng-src="{{ pet.photo }}">
       </div>
 
       <div class="item item-text-wrap">
@@ -21,6 +21,11 @@
         <p><strong>Ultima locație:</strong> {{ pet.location }}</p>
         <p><strong>Descriere:</strong> {{ pet.description }}</p>
       </div>
+
+      <div class="item" ng-if="pet.lat != null">
+        <button class="button button-block button-balanced icon-left ion-map" ng-click="showMap()">Vezi pe hartă</button>
+      </div>
+
     </div>
 
     <div class="padding" ng-if="pet">

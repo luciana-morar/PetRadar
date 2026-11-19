@@ -29,6 +29,39 @@
         <textarea ng-model="pet.description" placeholder="Detalii..."></textarea>
       </label>
 
+      <!-- Locație pe hartă -->
+      <button class="button button-block button-balanced icon-left ion-map" ng-click="pickOnMap()">
+        Alege locația pe hartă
+      </button>
+      <p class="padding-left" ng-if="pet.lat != null"> Coordonate: {{ pet.lat | number:5 }}, {{ pet.lng | number:5 }}</p>
+
+      <!-- Poză -->
+      <div class="photo-preview" ng-if="pet.photo">
+        <img class="pet-thumb-lg" ng-src="{{ pet.photo }}">
+      </div>
+
+      <button class="button button-block button-positive icon-left ion-camera" ng-click="takePhoto()">
+        {{ pet.photo ? 'Schimbă poza' : 'Fă o poză' }}
+      </button>
+
+      <button class="button button-block button-outline button-positive icon-left ion-image" ng-click="pickPhoto()">
+        Alege din galerie
+      </button>
+
+      <button class="button button-block button-outline button-positive icon-left ion-android-download"
+              ng-if="pet.photo" ng-click="saveOnDevice()">
+        Salvează pe dispozitiv
+      </button>
+      <button class="button button-block button-outline button-balanced icon-left ion-android-upload"
+              ng-if="pet.photo" ng-click="uploadPhoto()">
+        Încarcă pe server
+      </button>
+
+      <p class="padding-left" ng-if="pet.photoUrl">☁️ Încărcată: {{ pet.photoUrl }}</p>
+      <button class="button button-block button-clear button-assertive" ng-if="pet.photo" ng-click="removePhoto()">
+        Șterge poza
+      </button>
+
       <button class="button button-block button-dark margin-top" ng-click="save()"
               ng-disabled="saving || !pet.name">
         Salvează

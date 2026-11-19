@@ -1,3 +1,39 @@
+@keyframes slideUpFade { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: none; } }
+@keyframes bounceIn { 0% { opacity: 0; transform: scale(.8); } 60% { opacity: 1; transform: scale(1.05); } 100% { transform: scale(1); } }
+
+.pet-item { animation: slideUpFade .4s ease both; }   /* elementele din listă apar pe rând */
+.card { animation: bounceIn .5s ease both; }          /* cardul din detalii "sare" la apariție */
+
+/* harta */
+.map-wrap { position: absolute; top: 44px; bottom: 0; left: 0; right: 0; }
+#pet-map { width: 100%; height: 100%; }
+.map-btn { position: absolute; bottom: 16px; left: 50%; transform: translateX(-50%); z-index: 1001; }
+
+.modal.zoom-in { opacity: 0; transform: scale(.6); }
+.modal.zoom-in.ng-enter { opacity: 0; transform: scale(.6); transition: all 300ms cubic-bezier(.2, .9, .3, 1.2); }
+.modal.zoom-in.ng-enter-active { opacity: 1; transform: scale(1); }
+.modal.zoom-in.ng-leave { opacity: 1; transform: scale(1); transition: all 200ms ease-in; }
+.modal.zoom-in.ng-leave-active { opacity: 0; transform: scale(.6); }
+
+.button { transition: transform .15s ease; }
+.button.activated { transform: scale(.94); }
+
+
+
+.item.item-image .detail-photo {
+  display: block;
+  width: auto;          /* nu o mai întinde pe tot ecranul */
+  max-width: 100%;
+  height: auto;         /* păstrează proporțiile, nu taie nimic */
+  max-height: 300px;    /* cât de mare poate fi, ajustează după gust */
+  margin: 0 auto;
+  border-radius: 12px;
+}
+
+/* formular: previzualizare mică, centrată */
+.photo-preview { text-align: center; padding: 10px 0; }
+.pet-thumb-lg { width: auto; max-width: 60%; max-height: 180px; border-radius: 12px; }
+
 /* Banda de stare (online / offline) */
 .net-banner {
   position: fixed;

@@ -9,20 +9,22 @@ const { Server } = require('socket.io');
 const PORT = 3000;
 const SECRET = 'petradar-secret-schimba-ma';
 const FILE = path.join(__dirname, 'pets.json');
+const UPLOADS = path.join(__dirname, 'uploads');
+fs.mkdirSync(UPLOADS, { recursive: true });
 
-// Utilizatori de test
 const users = [
     { id: 1, username: 'ana', password: '1234' },
     { id: 2, username: 'ion', password: '1234' }
 ];
 
 const app = express();
-app.use(cors(), express.json());
+app.use(cors(), express.json({limit: '5mb'}));
+app.use(express.static(path.join(__dirname, '../../petradar-client/www')));
+app.use('/uploads', express.static(UPLOADS));
 
 const server = http.createServer(app);
 const io = new Server(server, { cors: { origin: '*' } });
 
-// ---------- "baza de date" (fisier JSON) ----------
 let pets = [];
 try {
     pets = JSON.parse(fs.readFileSync(FILE, 'utf8'));
@@ -32,7 +34,6 @@ pets.forEach(p => { p.userId = p.userId || 1; });      // animalele vechi ii apa
 const save = () => fs.writeFileSync(FILE, JSON.stringify(pets, null, 2));
 const emit = (req, event, pet) => io.to('user:' + req.user.id).emit(event, pet);   // doar proprietarul
 
-// ---------- ping + autentificare ----------
 app.get('/api/ping', (req, res) => res.json({ ok: true }));
 
 app.post('/api/login', (req, res) => {
@@ -59,7 +60,21 @@ function petOr404(req, res, next) {
     return req.pet ? next() : res.status(404).json({ error: 'Not found' });
 }
 
-// ---------- REST ----------
+app.post('/api/photos', (req, res) => {
+    try {
+        jwt.verify((req.headers.authorization || '').replace('Bearer ', ''), SECRET);
+    } catch (e) {
+        return res.status(401).json({ error: 'Neautorizat' });
+    }
+    const m = /^data:image\/jpeg;base64,(.+)$/.exec((req.body || {}).dataUrl || '');
+    if (!m) return res.status(400).json({ error: 'Poză invalidă' });
+
+    const name = Date.now() + '.jpg';
+    fs.writeFileSync(path.join(UPLOADS, name), Buffer.from(m[1], 'base64'));
+    res.status(201).json({ url: '/uploads/' + name });
+});
+
+
 // GET /api/pets?page=1&limit=10&search=max&status=pierdut
 app.get('/api/pets', (req, res) => {
     const page = Math.max(parseInt(req.query.page) || 1, 1);

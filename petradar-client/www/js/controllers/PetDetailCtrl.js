@@ -1,7 +1,6 @@
 angular.module('starter.controllers')
-  // Detaliu + stergere
-  .controller('PetDetailCtrl', function($scope, $stateParams, $ionicPopup, PetRepository, NetworkService) {
-    function load() {
+  .controller('PetDetailCtrl', function($scope, $stateParams, $ionicPopup, PetRepository, NetworkService, MapService) {function load() {
+
       PetRepository.get($stateParams.id).then(function(pet) {
         $scope.pet = pet;
         $scope.notFound = false;
@@ -30,5 +29,8 @@ angular.module('starter.controllers')
           $ionicPopup.alert({ title: 'Eroare', template: 'Alerta nu a putut fi ștearsă. Încearcă din nou.' });
         });
       });
+    };
+    $scope.showMap = function() {
+      MapService.open({ lat: $scope.pet.lat, lng: $scope.pet.lng, editable: false });
     };
   })

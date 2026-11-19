@@ -23,7 +23,9 @@ angular.module('starter', ['ionic', 'starter.controllers', 'starter.services'])
     $interval(PetRepository.sync, 15000);       // plasa de siguranta (nu face nimic daca nu are ce trimite)
   })
 
-  .config(function($stateProvider, $urlRouterProvider, $httpProvider) {
+  .config(function($stateProvider, $urlRouterProvider, $httpProvider, $ionicConfigProvider) {
+    $ionicConfigProvider.views.transition('android');
+
     $httpProvider.interceptors.push('AuthInterceptor');
 
     // loggedIn = true: ecranul cere autentificare; false: ecranul e doar pentru nelogati (login)
