@@ -29,7 +29,10 @@
     </div>
 
     <ion-list>
-      <ion-item ng-repeat="pet in items track by pet.id" ui-sref="pet-detail({id: pet.id})">
+      <ion-item class="pet-item" ng-class="{'item-thumbnail-left': pet.photo}"
+                ng-repeat="pet in items track by pet.id" ui-sref="pet-detail({id: pet.id})"
+                ng-style="{'animation-delay': ($index % 10) * 60 + 'ms'}">
+        <img ng-if="pet.photo" ng-src="{{ pet.photo }}">
         <h2>
           {{ pet.name }} ({{ pet.species }})
           <span class="pending-tag" ng-if="pet._pending">nesincronizat</span>

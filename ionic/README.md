@@ -31,4 +31,9 @@ Aplicația PetRadar este un sistem de monitorizare și gestionare a animalelor d
     # client (port 8100)
     cd petradar-client && npm install && bower install && ionic serve
 
+    #cloudflare tunnel
+    winget install Cloudflare.cloudflared
+    cloudflared tunnel --protocol http2 --url http://localhost:3000
+
 Utilizatori de test: `ana` / `1234` și `ion` / `1234`.
+

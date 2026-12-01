@@ -1,0 +1,15 @@
+<ion-modal-view>
+  <ion-header-bar class="bar-dark">
+    <button class="button button-clear" ng-click="cancel()">Închide</button>
+    <h1 class="title">{{ editable ? 'Alege locația' : 'Locația animalului' }}</h1>
+    <button class="button button-clear" ng-if="editable" ng-disabled="!chosen" ng-click="confirm()">Gata</button>
+  </ion-header-bar>
+
+  <div class="map-wrap">
+    <!-- data-tap-disabled: altfel Ionic "fură" atingerile și harta nu se mișcă -->
+    <div id="pet-map" data-tap-disabled="true"></div>
+    <button class="button button-positive map-btn" ng-if="editable" ng-click="useMyLocation()">
+       Locația mea
+    </button>
+  </div>
+</ion-modal-view>

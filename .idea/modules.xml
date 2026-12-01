@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="ProjectModuleManager">
+    <modules>
+      <module fileurl="file://$PROJECT_DIR$/.idea/PetRadar.iml" filepath="$PROJECT_DIR$/.idea/PetRadar.iml" />
+      <module fileurl="file://$PROJECT_DIR$/ionic/petradar-client/plugins/cordova-plugin-camera/cordova-plugin-camera.iml" filepath="$PROJECT_DIR$/ionic/petradar-client/plugins/cordova-plugin-camera/cordova-plugin-camera.iml" />
+      <module fileurl="file://$PROJECT_DIR$/ionic/petradar-client/plugins/cordova-plugin-file/cordova-plugin-file.iml" filepath="$PROJECT_DIR$/ionic/petradar-client/plugins/cordova-plugin-file/cordova-plugin-file.iml" />
+      <module fileurl="file://$PROJECT_DIR$/ionic/petradar-client/plugins/cordova-plugin-geolocation/cordova-plugin-geolocation.iml" filepath="$PROJECT_DIR$/ionic/petradar-client/plugins/cordova-plugin-geolocation/cordova-plugin-geolocation.iml" />
+    </modules>
+  </component>
+</project>
