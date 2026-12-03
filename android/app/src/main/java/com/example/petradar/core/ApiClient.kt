@@ -5,11 +5,8 @@ import retrofit2.Retrofit
 import retrofit2.converter.gson.GsonConverterFactory
 
 object ApiClient {
-    // 10.0.2.2 = "calculatorul tau", vazut din emulator.
-    // Pe telefon real pui IP-ul PC-ului din Wi-Fi, ex: http://192.168.1.5:3000/
     private const val BASE_URL = "http://10.0.2.2:3000/"
 
-    // Interceptor: ruleaza la FIECARE cerere si adauga token-ul, daca exista
     private val httpClient = OkHttpClient.Builder()
         .addInterceptor { chain ->
             val token = TokenStore.token

@@ -10,7 +10,6 @@ import com.example.petradar.pets.data.Pet
 import com.example.petradar.pets.data.PetRepository
 import kotlinx.coroutines.launch
 
-// Acelasi ViewModel pentru ADAUGARE (petId = 0) si EDITARE (petId = id-ul animalului)
 class PetEditViewModel : ViewModel() {
     var name by mutableStateOf("")
     var species by mutableStateOf("")

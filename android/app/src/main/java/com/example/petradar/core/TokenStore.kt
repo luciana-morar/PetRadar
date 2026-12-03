@@ -6,7 +6,6 @@ import android.content.SharedPreferences
 object TokenStore {
     private lateinit var prefs: SharedPreferences
 
-    // se apeleaza o singura data, la pornirea aplicatiei (in MainActivity)
     fun init(context: Context) {
         prefs = context.applicationContext
             .getSharedPreferences("petradar", Context.MODE_PRIVATE)

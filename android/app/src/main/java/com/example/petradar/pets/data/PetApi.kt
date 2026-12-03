@@ -9,7 +9,6 @@ import retrofit2.http.Path
 import retrofit2.http.Query
 
 interface PetApi {
-    // serverul pagineaza (implicit 10), noi cerem 100 deocamdata
     @GET("api/pets")
     suspend fun getPets(
         @Query("page") page: Int = 1,

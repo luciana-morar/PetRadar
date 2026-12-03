@@ -11,18 +11,16 @@ import com.example.petradar.core.toMessage
 import kotlinx.coroutines.launch
 
 class LoginViewModel : ViewModel() {
-    // campurile pe care le editeaza utilizatorul
-    var username by mutableStateOf("")
+   var username by mutableStateOf("")
     var password by mutableStateOf("")
 
-    // "private set": doar ViewModel-ul le poate schimba, ecranul doar le citeste
     var loading by mutableStateOf(false)
         private set
     var error by mutableStateOf<String?>(null)
         private set
 
     fun login(onSuccess: () -> Unit) {
-        viewModelScope.launch {          // porneste un coroutine
+        viewModelScope.launch {
             loading = true
             error = null
             try {

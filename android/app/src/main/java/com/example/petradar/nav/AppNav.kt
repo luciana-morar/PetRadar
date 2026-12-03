@@ -19,8 +19,7 @@ private const val EDIT = "edit/{id}"
 fun AppNav() {
     val nav = rememberNavController()
 
-    // daca ai deja token salvat, sari peste login
-    val start = if (AuthRepository.isLoggedIn()) PETS else LOGIN
+   val start = if (AuthRepository.isLoggedIn()) PETS else LOGIN
 
     NavHost(navController = nav, startDestination = start) {
 

@@ -41,10 +41,8 @@ fun PetListScreen(
     onLogout: () -> Unit,
     vm: PetListViewModel = viewModel()
 ) {
-    // ruleaza cand ecranul apare (inclusiv la intoarcerea de la edit) -> lista se reincarca
     LaunchedEffect(Unit) { vm.load(onUnauthorized = onLogout) }
 
-    // Scaffold = structura standard: bara de sus + buton plutitor + continut
     Scaffold(
         topBar = {
             TopAppBar(
