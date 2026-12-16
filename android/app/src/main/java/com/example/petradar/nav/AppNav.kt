@@ -6,11 +6,10 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
-import com.example.petradar.auth.data.AuthRepository
 import com.example.petradar.auth.ui.LoginScreen
 import com.example.petradar.pets.ui.PetEditScreen
 import com.example.petradar.pets.ui.PetListScreen
-
+import com.example.petradar.auth.data.AuthRepository
 private const val LOGIN = "login"
 private const val PETS = "pets"
 private const val EDIT = "edit/{id}"
@@ -19,7 +18,7 @@ private const val EDIT = "edit/{id}"
 fun AppNav() {
     val nav = rememberNavController()
 
-   val start = if (AuthRepository.isLoggedIn()) PETS else LOGIN
+   val start = if (`AuthRepository`.isLoggedIn()) PETS else LOGIN
 
     NavHost(navController = nav, startDestination = start) {
 

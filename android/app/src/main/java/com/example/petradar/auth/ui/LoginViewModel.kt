@@ -5,11 +5,10 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.example.petradar.auth.data.AuthRepository
 import com.example.petradar.core.isUnauthorized
 import com.example.petradar.core.toMessage
 import kotlinx.coroutines.launch
-
+import com.example.petradar.auth.data.AuthRepository
 class LoginViewModel : ViewModel() {
    var username by mutableStateOf("")
     var password by mutableStateOf("")
@@ -24,7 +23,7 @@ class LoginViewModel : ViewModel() {
             loading = true
             error = null
             try {
-                AuthRepository.login(username.trim(), password)
+                `AuthRepository`.login(username.trim(), password)
                 onSuccess()
             } catch (e: Exception) {
                 error = if (e.isUnauthorized()) "Date de autentificare gresite" else e.toMessage()
