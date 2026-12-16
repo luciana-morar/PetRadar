@@ -27,21 +27,23 @@ class PetEditViewModel : ViewModel() {
     private var loaded = false
 
     fun load(petId: Long) {
-        if (loaded) return                // nu stergem ce a scris userul cand se roteste ecranul
+        if (loaded) return
         loaded = true
         id = petId
-        if (petId == 0L) return           // animal nou, nu avem ce incarca
+        if (petId == 0L) return
 
         viewModelScope.launch {
             loading = true
             try {
-                val pet = PetRepository.getPet(petId)
-                name = pet.name
-                species = pet.species
-                description = pet.description
-                location = pet.location
-                status = pet.status
-                photo = pet.photo
+                val pet = PetRepository.getPet(petId)       // din baza locala, instant
+                if (pet != null) {
+                    name = pet.name
+                    species = pet.species
+                    description = pet.description
+                    location = pet.location
+                    status = pet.status
+                    photo = pet.photo
+                }
             } catch (e: Exception) {
                 error = e.toMessage()
             }

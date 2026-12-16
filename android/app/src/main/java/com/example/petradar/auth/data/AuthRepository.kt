@@ -10,10 +10,10 @@ object AuthRepository {
 
     suspend fun login(username: String, password: String) {
         val response = api.login(LoginRequest(username, password))
-        TokenStore.token = response.token      // salvam token-ul pentru cererile urmatoare
+        TokenStore.save(response.token, response.id)    // token + id utilizator
     }
 
-    fun logout() {
-        TokenStore.token = null
+    suspend fun logout() {
+        TokenStore.clear()
     }
 }
